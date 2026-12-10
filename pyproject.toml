@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "consistent-hash-replica-remap-validator"
+version = "1.0.0"
+description = "Deterministic validator and reference protocol for monotonic hash-ring remapping and fenced migration."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+hash-ring-remap-validator = "hash_ring_validator.acceptance:main"
+
+[tool.setuptools.packages.find]
+include = ["hash_ring_validator*"]
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
